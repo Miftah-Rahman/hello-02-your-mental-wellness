@@ -1,7 +1,12 @@
 // MindGen campus ambassador programme: talks to the Hello-02 backend.
 export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) || "https://api.hello02.app/api/v1";
 
-export const YEARS_OF_STUDY = ["1st", "2nd", "3rd", "4th", "5th"] as const;
+// Universities use either years (1st–5th) or semesters (1st–8th)
+export const STUDY_YEARS = ["1st year", "2nd year", "3rd year", "4th year", "5th year"] as const;
+export const STUDY_SEMESTERS = [
+  "1st semester", "2nd semester", "3rd semester", "4th semester",
+  "5th semester", "6th semester", "7th semester", "8th semester",
+] as const;
 export const HEARD_FROM = [
   "University Facebook group",
   "Student club",
