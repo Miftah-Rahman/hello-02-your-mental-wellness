@@ -17,5 +17,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://hello02.app/support" />
     <xhtml:link rel="alternate" hreflang="bn" href="https://hello02.app/support" />
   </url>
+  <url>
+    <loc>https://hello02.app/mindgen</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
 

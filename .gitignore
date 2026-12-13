@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Backend & admin dashboard copies (own repos, contain secrets)
+hello02backend/
+hello02dashboard/
+.env

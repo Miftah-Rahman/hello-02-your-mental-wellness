@@ -7,6 +7,7 @@ import ScreenshotsSection from "@/components/ScreenshotsSection";
 import FAQSection, { faqs } from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import MindGenBanner from "@/components/MindGenBanner";
 
 const Index = () => {
   const structuredData = {
@@ -168,6 +169,7 @@ const Index = () => {
         <CTASection />
       </main>
       <Footer />
+      <MindGenBanner />
     </>
   );
 };
