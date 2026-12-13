@@ -42,7 +42,7 @@ const ScreenshotsSection = () => {
 
       <div className="container mx-auto px-6">
         <div
-          className={`text-center max-w-2xl mx-auto mb-14 transition-all duration-700 ${
+          className={`text-center max-w-2xl mx-auto mb-10 sm:mb-14 transition-all duration-700 ${
             isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -60,11 +60,11 @@ const ScreenshotsSection = () => {
         </div>
 
         {/* Screenshots grid with staggered animated reveals and smooth hover lift */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto">
+        <div className="flex lg:grid lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-6 px-6 lg:mx-auto lg:px-0 pb-4 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {screenshots.map((shot, idx) => (
             <div
               key={shot.label}
-              className={`group transition-all duration-700 ${
+              className={`group shrink-0 w-[62%] sm:w-[40%] lg:w-auto snap-center transition-all duration-700 ${
                 isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
               }`}
               style={{
@@ -75,7 +75,7 @@ const ScreenshotsSection = () => {
                 <img
                   src={shot.src}
                   alt={shot.alt}
-                  className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full aspect-[9/19] object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
                 {/* Subtle sheen highlight */}
@@ -93,6 +93,7 @@ const ScreenshotsSection = () => {
             </div>
           ))}
         </div>
+        <p className="lg:hidden text-center text-xs text-muted-foreground mt-2">Swipe to see more →</p>
       </div>
     </section>
   );

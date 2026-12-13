@@ -95,24 +95,24 @@ const MindGen = () => {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="pt-28 pb-16 md:pt-36 md:pb-20 relative overflow-hidden">
+        <section className="pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-36 md:pb-20 relative overflow-hidden">
           <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10 animate-blob" />
           <div className="absolute top-1/3 -right-24 w-[420px] h-[420px] bg-emerald-400/10 rounded-full blur-3xl pointer-events-none -z-10 animate-blob-delayed" />
           <div className="absolute inset-0 bg-grid opacity-70 pointer-events-none -z-10" aria-hidden />
 
           <div className="container mx-auto px-6 max-w-5xl text-center">
-            <Reveal immediate variant="down" className="mb-6"><div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium border ${
+            <Reveal immediate variant="down" className="mb-6"><div className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border ${
               open ? "bg-emerald-500/10 text-emerald-700 border-emerald-500/20" : "bg-muted text-muted-foreground border-border"
             }`}>
               <span className={`w-2 h-2 rounded-full ${open ? "bg-emerald-500 animate-pulse" : "bg-muted-foreground"}`} />
               {open ? `Applications open · Apply by ${deadlineText}` : "Applications are closed"}
             </div></Reveal>
 
-            <Reveal immediate delay={80}><p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-3">Hello-02 Campus Ambassador Programme</p></Reveal>
+            <Reveal immediate delay={80}><p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-primary mb-3">Hello-02 Campus Ambassador Programme</p></Reveal>
             <Reveal immediate variant="blur" delay={160}><h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground mb-5">
-              MindGen <span className="text-gradient animate-gradient-x">{settings.cohort.replace(/^MindGen\s*/i, "") || "Cohort-01"}</span>
+              MindGen <span className="text-gradient animate-gradient-x whitespace-nowrap">{settings.cohort.replace(/^MindGen\s*/i, "") || "Cohort-01"}</span>
             </h1></Reveal>
-            <Reveal immediate delay={240}><p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
+            <Reveal immediate delay={240}><p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
               Get free Psychological First Aid training, run wellbeing activities on your campus, and help students find support when they need it.
             </p></Reveal>
 
@@ -123,16 +123,18 @@ const MindGen = () => {
               <span className="text-sm text-muted-foreground flex items-center gap-1.5"><Clock className="w-4 h-4" /> Takes about 5 minutes</span>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
               {[
                 { icon: CalendarDays, label: "Duration", value: "6 months · Feb – Jul 2027" },
                 { icon: Clock, label: "Commitment", value: "4 – 6 hours a week" },
                 { icon: GraduationCap, label: "Who can apply", value: "Undergraduates, 18+" },
               ].map((f, i) => (
-                <Reveal immediate key={f.label} variant="zoom" delay={400 + i * 90} className="bg-card/80 backdrop-blur border border-border/70 rounded-2xl p-4 text-left shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)]">
-                  <f.icon className="w-5 h-5 text-primary mb-2" />
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{f.label}</p>
-                  <p className="text-sm font-semibold text-foreground">{f.value}</p>
+                <Reveal immediate key={f.label} variant="zoom" delay={400 + i * 90} className="bg-card/80 backdrop-blur border border-border/70 rounded-2xl p-4 text-left shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] flex sm:block items-center gap-3.5">
+                  <span className="w-10 h-10 sm:w-auto sm:h-auto rounded-xl sm:rounded-none bg-primary/10 sm:bg-transparent flex items-center justify-center sm:justify-start shrink-0 sm:mb-2"><f.icon className="w-5 h-5 text-primary" /></span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{f.label}</p>
+                    <p className="text-sm font-semibold text-foreground">{f.value}</p>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -140,7 +142,7 @@ const MindGen = () => {
         </section>
 
         {/* What you get / what you do */}
-        <section className="py-16 md:py-20">
+        <section className="py-12 sm:py-16 md:py-20">
           <div className="container mx-auto px-6 max-w-6xl grid lg:grid-cols-2 gap-12">
             <CardList eyebrow="What you get" title="Grow while you give back" items={BENEFITS} />
             <CardList eyebrow="What you'll do" title="Make your campus kinder" items={DUTIES} dir="right" />
@@ -165,8 +167,8 @@ const MindGen = () => {
         </section>
 
         {/* Form */}
-        <section id="apply" className="py-16 md:py-24 scroll-mt-20">
-          <div className="container mx-auto px-6 max-w-3xl">
+        <section id="apply" className="py-14 sm:py-16 md:py-24 scroll-mt-20">
+          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
             <SectionHeading eyebrow={settings.cohort} title={open ? "Apply now" : "Applications are closed"} />
             <p className="text-center text-muted-foreground mt-3 mb-10">
               {open

@@ -47,12 +47,12 @@ const HeroSection = () => {
             </p>
 
             {/* Download Buttons */}
-            <div className="flex flex-wrap gap-3 mb-10" id="download">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 mb-10 max-w-sm sm:max-w-none" id="download">
               <a
                 href="https://play.google.com/store/apps/details?id=com.teambbs.hello02"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-6 py-3.5 rounded-xl font-semibold hover:opacity-95 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-primary/25 shimmer-effect"
+                className="inline-flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 bg-primary text-primary-foreground px-3 sm:px-6 py-3.5 rounded-xl font-semibold hover:opacity-95 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-primary/25 shimmer-effect"
               >
                 <PlayStoreIcon />
                 <div className="text-left">
@@ -65,7 +65,7 @@ const HeroSection = () => {
                 href="https://apps.apple.com/us/app/hello-02-mental-health-app/id6805609446"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-6 py-3.5 rounded-xl font-semibold hover:opacity-95 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-primary/25 shimmer-effect"
+                className="inline-flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 bg-primary text-primary-foreground px-3 sm:px-6 py-3.5 rounded-xl font-semibold hover:opacity-95 transition-all hover:scale-[1.03] active:scale-[0.98] shadow-lg shadow-primary/25 shimmer-effect"
               >
                 <AppleIcon />
                 <div className="text-left">
@@ -125,11 +125,11 @@ const HeroSection = () => {
               </div>
 
               {/* Main App Mockup */}
-              <div className="w-48 sm:w-60 md:w-64 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-2xl animate-float border-[4px] sm:border-[6px] border-foreground/10 hover:shadow-primary/20 transition-all duration-500">
+              <div className="w-44 sm:w-60 md:w-64 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-2xl animate-float border-[4px] sm:border-[6px] border-foreground/10 hover:shadow-primary/20 transition-all duration-500">
                 <img
                   src={screenshotHome}
                   alt="Hello-02 app home screen showing mood tracking and daily streak"
-                  className="w-full object-cover"
+                  className="w-full aspect-[9/19] object-cover object-top"
                   loading="eager"
                   width="256"
                   height="512"
@@ -137,11 +137,11 @@ const HeroSection = () => {
               </div>
 
               {/* Secondary App Mockup (Mood Tracker) */}
-              <div className="absolute -right-8 sm:-right-12 top-12 sm:top-16 w-36 sm:w-48 md:w-56 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-xl animate-float-delayed border-[4px] sm:border-[6px] border-foreground/10 hover:shadow-indigo-500/20 transition-all duration-500">
+              <div className="absolute -right-8 sm:-right-12 top-12 sm:top-16 w-32 sm:w-48 md:w-56 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-xl animate-float-delayed border-[4px] sm:border-[6px] border-foreground/10 hover:shadow-indigo-500/20 transition-all duration-500">
                 <img
                   src={screenshotMood}
                   alt="Hello-02 mood tracker with weekly progress chart"
-                  className="w-full object-cover"
+                  className="w-full aspect-[9/19] object-cover object-top"
                   loading="eager"
                   width="224"
                   height="448"

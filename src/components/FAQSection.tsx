@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ChevronDown, HelpCircle, Sparkles } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
@@ -82,7 +83,7 @@ export const FAQSection = () => {
                 <button
                   type="button"
                   onClick={() => toggle(index)}
-                  className="w-full px-5 sm:px-6 py-4.5 sm:py-5 flex items-center justify-between gap-4 text-left font-semibold text-foreground hover:text-primary transition-colors"
+                  className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left font-semibold text-foreground hover:text-primary transition-colors"
                   aria-expanded={isOpen}
                 >
                   <span className="text-sm sm:text-base">{faq.question}</span>
@@ -107,12 +108,12 @@ export const FAQSection = () => {
 
         {/* Footer note in FAQ */}
         <div className="text-center mt-10">
-          <p className="text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <Sparkles className="w-3.5 h-3.5 text-amber-500 inline -mt-0.5 mr-1" />
             Have more questions? Visit our{" "}
-            <a href="/support" className="text-primary font-semibold hover:underline">
+            <Link to="/support" className="text-primary font-semibold hover:underline">
               Support Center
-            </a>{" "}
+            </Link>{" "}
             or write to <span className="text-primary font-semibold">support@hello02.app</span>
           </p>
         </div>

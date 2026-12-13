@@ -58,7 +58,7 @@ const FeaturesSection = () => {
       <div className="container mx-auto px-6">
         {/* Section Header with Scroll Reveal */}
         <div
-          className={`text-center max-w-2xl mx-auto mb-16 transition-all duration-700 ${
+          className={`text-center max-w-2xl mx-auto mb-10 sm:mb-16 transition-all duration-700 ${
             isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -77,11 +77,11 @@ const FeaturesSection = () => {
         </div>
 
         {/* Feature Cards Grid with Staggered Scroll Animation */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {features.map((feature, i) => (
             <div
               key={feature.title}
-              className={`group relative bg-card rounded-2xl p-7 border border-border/70 hover:border-primary/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between overflow-hidden ${
+              className={`group relative bg-card rounded-2xl p-5 sm:p-7 border border-border/70 hover:border-primary/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--card-shadow-hover)] flex flex-col justify-between overflow-hidden ${
                 isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
               }`}
               style={{
@@ -94,8 +94,8 @@ const FeaturesSection = () => {
               />
 
               <div className="relative z-10">
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
+                <div className="flex items-center justify-between mb-4 sm:mb-5">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
                     <feature.icon className="w-6 h-6" />
                   </div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80 bg-muted px-2.5 py-0.5 rounded-full border border-border/50">
@@ -103,7 +103,7 @@ const FeaturesSection = () => {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-foreground mb-1.5 sm:mb-2 group-hover:text-primary transition-colors">
                   {feature.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
@@ -112,7 +112,7 @@ const FeaturesSection = () => {
               </div>
 
               {/* Bottom accent glow bar */}
-              <div className="w-0 group-hover:w-full h-1 bg-gradient-to-r from-primary to-indigo-500 transition-all duration-500 mt-6 rounded-full" />
+              <div className="w-0 group-hover:w-full h-1 bg-gradient-to-r from-primary to-indigo-500 transition-all duration-500 mt-5 rounded-full hidden sm:block" />
             </div>
           ))}
         </div>
