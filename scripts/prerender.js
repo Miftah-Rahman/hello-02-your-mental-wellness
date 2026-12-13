@@ -26,6 +26,7 @@ async function prerender() {
   const routes = [
     { url: "/", outPath: path.resolve(distDir, "index.html") },
     { url: "/support", outPath: path.resolve(distDir, "support", "index.html") },
+    { url: "/mindgen", outPath: path.resolve(distDir, "mindgen", "index.html") },
   ];
 
   for (const route of routes) {

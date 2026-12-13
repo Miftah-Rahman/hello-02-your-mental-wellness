@@ -77,6 +77,18 @@ const Navbar = () => {
           >
             <span>Support</span>
           </Link>
+
+          <Link
+            to="/mindgen"
+            className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 ${
+              location.pathname === "/mindgen"
+                ? "bg-primary text-primary-foreground shadow-sm font-semibold"
+                : "text-muted-foreground hover:text-foreground hover:bg-card/50"
+            }`}
+          >
+            <span>MindGen</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden />
+          </Link>
         </div>
 
         {/* CTA Actions */}
@@ -138,6 +150,16 @@ const Navbar = () => {
             <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary font-semibold">
               support@hello02.app
             </span>
+          </Link>
+          <Link
+            to="/mindgen"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center justify-between px-3 py-2 rounded-lg text-base font-medium ${
+              location.pathname === "/mindgen" ? "bg-primary text-primary-foreground font-semibold" : "text-foreground"
+            }`}
+          >
+            <span>MindGen Ambassadors</span>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 font-semibold">Apply</span>
           </Link>
           <button
             onClick={scrollToDownload}
