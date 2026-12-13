@@ -2,6 +2,7 @@ import screenshotHome from "@/assets/screenshot-home.png";
 import screenshotMood from "@/assets/screenshot-mood.png";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { Star, ShieldCheck, HeartHandshake } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 const PlayStoreIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
@@ -17,11 +18,12 @@ const AppleIcon = () => (
 
 const HeroSection = () => {
   return (
-    <section className="pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden relative">
+    <section className="pt-28 pb-20 md:pt-36 md:pb-28 lg:pb-36 overflow-hidden relative">
       {/* Background ambient glowing animated blobs */}
       <div className="absolute -top-24 -left-24 w-80 sm:w-96 h-80 sm:h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10 animate-blob" />
       <div className="absolute top-1/4 -right-24 w-80 sm:w-[420px] h-80 sm:h-[420px] bg-indigo-400/10 rounded-full blur-3xl pointer-events-none -z-10 animate-blob-delayed" />
       <div className="absolute -bottom-24 left-1/3 w-72 h-72 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none -z-10 animate-blob-delayed-2" />
+      <div className="absolute inset-0 bg-grid opacity-60 pointer-events-none -z-10" aria-hidden />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
@@ -36,7 +38,7 @@ const HeroSection = () => {
               Hello-02 Mental Health App
             </h1>
 
-            <p className="text-xl md:text-2xl font-semibold text-gradient mb-4">
+            <p className="text-xl md:text-2xl font-semibold text-gradient animate-gradient-x mb-4">
               Talk, Heal & Grow
             </p>
 
@@ -74,7 +76,7 @@ const HeroSection = () => {
             </div>
 
             {/* Animated Social Proof Stats */}
-            <div className="pt-4 border-t border-border/70 grid grid-cols-3 gap-3 max-w-md">
+            <Reveal immediate delay={350} className="pt-4 border-t border-border/70 grid grid-cols-3 gap-3 max-w-md">
               <div className="flex flex-col">
                 <div className="flex items-center gap-1 text-amber-500 font-bold text-lg sm:text-xl">
                   <Star className="w-4 h-4 fill-amber-500" />
@@ -98,12 +100,12 @@ const HeroSection = () => {
                 </div>
                 <span className="text-xs text-muted-foreground font-medium">Support Care</span>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* Right mockups with floating interactive badges */}
-          <div className="relative flex justify-center lg:justify-end mt-4 lg:mt-0">
-            <div className="relative">
+          <Reveal immediate variant="right" delay={200} duration={1100} className="relative flex justify-center mt-4 lg:mt-0">
+            <div className="relative mr-10 sm:mr-14 lg:mr-16">
               {/* Floating Badge 1 - Daily Streak */}
               <div className="absolute -left-4 sm:-left-10 top-1/4 z-20 bg-card/95 backdrop-blur-md border border-border shadow-xl px-3.5 py-2 rounded-2xl flex items-center gap-2.5 animate-float-slow text-xs font-semibold text-foreground pointer-events-none hover:scale-105 transition-transform">
                 <span className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center text-base">🔥</span>
@@ -146,7 +148,7 @@ const HeroSection = () => {
                 />
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

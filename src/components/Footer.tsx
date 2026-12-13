@@ -39,6 +39,11 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/mindgen" className="hover:text-primary transition-colors">
+                  MindGen Ambassadors
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://apps.apple.com/us/app/hello-02-mental-health-app/id6805609446"
                   target="_blank"

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -10,6 +11,13 @@ import Footer from "@/components/Footer";
 import MindGenBanner from "@/components/MindGenBanner";
 
 const Index = () => {
+  // Old links like hello02.app/#download still land on the store buttons
+  useEffect(() => {
+    if (window.location.hash === "#download") {
+      setTimeout(() => document.getElementById("download")?.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+    }
+  }, []);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [

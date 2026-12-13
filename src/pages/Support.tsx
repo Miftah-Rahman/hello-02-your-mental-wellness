@@ -3,20 +3,47 @@ import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
-  Mail,
-  Send,
-  CheckCircle2,
-  Copy,
-  Check,
-  Clock,
-  HelpCircle,
-  ShieldCheck,
-  Sparkles,
-  MessageSquare,
-  User,
-  Loader2,
-  AlertCircle,
+  Mail, Send, CheckCircle2, Copy, Check, Clock, HelpCircle, ShieldCheck, Sparkles,
+  MessageSquare, User, Loader2, AlertCircle, CalendarDays, Smartphone, Download,
 } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import { useDownloadApp } from "@/components/DownloadAppDialog";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+const SUPPORT_TOPICS = [
+  "General Inquiry",
+  "App Issue / Bug Report",
+  "Account & Login Problem",
+  "Psychologist Appointment Help",
+  "Mood Tracker / Assessments Question",
+  "Feature Request / Suggestion",
+];
+
+const inputClass = (hasError: boolean) =>
+  `w-full rounded-xl border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-all focus:ring-4 focus:ring-primary/10 ${
+    hasError ? "border-destructive/60 focus:border-destructive" : "border-border focus:border-primary/60"
+  }`;
+
+const SupportField = ({
+  label, icon: Icon, required, error, counter, children,
+}: {
+  label: string; icon: React.ElementType; required?: boolean; error?: string; counter?: string; children: React.ReactNode;
+}) => (
+  <div>
+    <div className="flex items-center justify-between mb-1.5">
+      <label className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+        <Icon className="w-3.5 h-3.5 text-muted-foreground" /> {label} {required && <span className="text-destructive">*</span>}
+      </label>
+      {counter && <span className="text-xs text-muted-foreground">{counter}</span>}
+    </div>
+    {children}
+    {error && (
+      <p className="flex items-center gap-1.5 text-xs font-medium text-destructive mt-1.5" role="alert">
+        <AlertCircle className="w-3.5 h-3.5" /> {error}
+      </p>
+    )}
+  </div>
+);
 import { toast } from "sonner";
 
 const Support = () => {
@@ -33,6 +60,8 @@ const Support = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [ticketId, setTicketId] = useState("");
   const [isCopied, setIsCopied] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const { openDownload } = useDownloadApp();
 
   const supportEmail = "support@hello02.app";
 
@@ -71,6 +100,7 @@ const Support = () => {
     }
 
     setIsSubmitting(true);
+    setSubmitError("");
     const randomTicket = `H02-${Math.floor(100000 + Math.random() * 900000)}`;
     setTicketId(randomTicket);
 
@@ -104,18 +134,16 @@ const Support = () => {
         }),
       });
 
-      if (response.ok) {
-        setIsSubmitted(true);
-        toast.success("Message sent successfully to support@hello02.app!");
-      } else {
-        // Fallback smooth confirmation
-        setIsSubmitted(true);
-        toast.success("Support ticket registered successfully!");
-      }
-    } catch (err) {
-      console.warn("Direct submission notice:", err);
+      const result = await response.json().catch(() => ({}));
+      const ok = response.ok && result.success !== false && result.success !== "false";
+      if (!ok) throw new Error(result.message || "send failed");
       setIsSubmitted(true);
-      toast.success("Your message has been sent to our support team!");
+      toast.success("Message sent. We'll reply within 12–24 hours.");
+    } catch (err) {
+      console.warn("Support form send failed:", err);
+      const msg = `We couldn't send your message right now. Please try again, or email us at ${supportEmail}.`;
+      setSubmitError(msg);
+      toast.error("Message not sent. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -134,6 +162,7 @@ const Support = () => {
     setSubject("General Inquiry");
     setMessage("");
     setErrors({});
+    setSubmitError("");
     setIsSubmitted(false);
   };
 
@@ -250,336 +279,220 @@ const Support = () => {
 
       <Navbar />
 
-      <main className="pt-28 pb-20 bg-background min-h-screen">
-        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          {/* Header Section */}
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-4">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold animate-fade-up">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>We're Here to Help You</span>
+      <main className="relative overflow-hidden">
+        {/* Hero */}
+        <section className="relative pt-32 pb-14 md:pt-40 md:pb-16">
+          <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10 animate-blob" />
+          <div className="absolute top-10 -right-24 w-[420px] h-[420px] bg-indigo-400/10 rounded-full blur-3xl pointer-events-none -z-10 animate-blob-delayed" />
+          <div className="absolute inset-0 bg-grid opacity-70 pointer-events-none -z-10" aria-hidden />
+
+          <div className="container mx-auto px-4 sm:px-6 max-w-5xl text-center">
+            <Reveal immediate variant="down">
+              <span className="inline-flex items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Help & Support
+              </span>
+            </Reveal>
+            <Reveal immediate variant="blur" delay={100}>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-foreground tracking-tight mt-5">
+                How can we <span className="text-gradient animate-gradient-x">help you?</span>
+              </h1>
+            </Reveal>
+            <Reveal immediate delay={200}>
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mt-4">
+                Questions about the app, your account or an appointment? Send us a message and a real person from our team will reply by email.
+              </p>
+            </Reveal>
+
+            {/* Quick contact cards */}
+            <div className="grid sm:grid-cols-3 gap-3 sm:gap-4 mt-10 sm:mt-12 text-left">
+              <Reveal immediate variant="zoom" delay={280}>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="group w-full h-full bg-card/90 backdrop-blur border border-border/70 rounded-2xl p-4 sm:p-5 shadow-[var(--card-shadow)] hover:border-primary/40 hover:shadow-[var(--card-shadow-hover)] transition-all text-left"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform"><Mail className="w-5 h-5" /></span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground group-hover:text-primary transition-colors">
+                      {isCopied ? <><Check className="w-3.5 h-3.5 text-emerald-600" /> Copied</> : <><Copy className="w-3.5 h-3.5" /> Copy</>}
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-3 sm:mt-4">Email us</p>
+                  <p className="font-semibold text-foreground">{supportEmail}</p>
+                </button>
+              </Reveal>
+              <Reveal immediate variant="zoom" delay={360}>
+                <div className="h-full bg-card/90 backdrop-blur border border-border/70 rounded-2xl p-4 sm:p-5 shadow-[var(--card-shadow)]">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center"><Clock className="w-5 h-5" /></span>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-3 sm:mt-4">Response time</p>
+                  <p className="font-semibold text-foreground">Within 12–24 hours</p>
+                </div>
+              </Reveal>
+              <Reveal immediate variant="zoom" delay={440}>
+                <div className="h-full bg-card/90 backdrop-blur border border-border/70 rounded-2xl p-4 sm:p-5 shadow-[var(--card-shadow)]">
+                  <span className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center"><CalendarDays className="w-5 h-5" /></span>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-3 sm:mt-4">Support hours</p>
+                  <p className="font-semibold text-foreground">Sat – Thu · 9 AM – 10 PM</p>
+                </div>
+              </Reveal>
             </div>
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground tracking-tight">
-              Hello-02 <span className="text-gradient">Support Center</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Have an issue with the app, need help with your account, or want to give feedback? Send us your details below and our team will get back to you at{" "}
-              <span className="font-semibold text-primary">{supportEmail}</span>.
-            </p>
           </div>
+        </section>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            {/* Form Column (7 cols) */}
-            <div className="lg:col-span-7 bg-card rounded-3xl p-6 sm:p-8 border border-border shadow-[var(--card-shadow)] animate-fade-up">
-              {!isSubmitted ? (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="flex items-center gap-2.5 pb-4 border-b border-border">
-                    <div className="w-10 h-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
-                      <MessageSquare className="w-5 h-5" />
+        {/* Form + side info */}
+        <section className="pb-20">
+          <div className="container mx-auto px-4 sm:px-6 max-w-5xl grid lg:grid-cols-5 gap-6">
+            <Reveal variant="left" className="lg:col-span-3">
+              <div className="bg-card rounded-3xl border border-border/70 shadow-[var(--card-shadow)] overflow-hidden">
+                {isSubmitted ? (
+                  <div className="p-8 md:p-12 text-center animate-scale-in">
+                    <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 flex items-center justify-center mb-5">
+                      <CheckCircle2 className="w-9 h-9 text-emerald-600" />
+                    </div>
+                    <h2 className="text-2xl font-bold text-foreground">Message sent</h2>
+                    <p className="text-muted-foreground mt-2 leading-relaxed max-w-sm mx-auto">
+                      Thanks, {name.trim().split(" ")[0] || "there"}. We'll reply to <span className="font-semibold text-foreground">{email.trim()}</span> within 12–24 hours.
+                    </p>
+                    <div className="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-xl bg-secondary border border-border text-sm">
+                      <span className="text-muted-foreground">Ticket</span>
+                      <span className="font-mono font-semibold text-foreground">#{ticketId}</span>
                     </div>
                     <div>
-                      <h2 className="text-lg font-bold text-foreground">Send Us a Message</h2>
-                      <p className="text-xs text-muted-foreground">
-                        Your message will be sent directly to <span className="text-primary font-medium">{supportEmail}</span>
-                      </p>
+                      <button onClick={handleResetForm} className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-primary bg-primary/10 hover:bg-primary/15 transition-colors">
+                        <Send className="w-4 h-4" /> Send another message
+                      </button>
                     </div>
                   </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8 space-y-5">
+                    <div className="flex items-center gap-3 pb-5 border-b border-border/70">
+                      <span className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><MessageSquare className="w-5 h-5" /></span>
+                      <div>
+                        <h2 className="text-lg font-bold text-foreground leading-tight">Send us a message</h2>
+                        <p className="text-xs text-muted-foreground">Fields marked <span className="text-destructive">*</span> are required</p>
+                      </div>
+                    </div>
 
-                  {/* Name input */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="user-name" className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-muted-foreground" />
-                      Your Name <span className="text-destructive">*</span>
-                    </label>
-                    <input
-                      id="user-name"
-                      name="name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => {
-                        setName(e.target.value);
-                        if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
-                      }}
-                      placeholder="Your Name"
-                      className={`w-full bg-muted/50 text-foreground placeholder:text-muted-foreground px-4 py-3 rounded-xl text-sm border transition-all focus:outline-none focus:ring-2 ${
-                        errors.name
-                          ? "border-destructive focus:ring-destructive/30"
-                          : "border-border focus:ring-primary/30"
-                      }`}
-                    />
-                    {errors.name && (
-                      <p className="text-[11px] text-destructive flex items-center gap-1 mt-1">
-                        <AlertCircle className="w-3 h-3" /> {errors.name}
-                      </p>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <SupportField label="Your name" icon={User} required error={errors.name}>
+                        <input
+                          value={name}
+                          onChange={(e) => { setName(e.target.value); if (errors.name) setErrors({ ...errors, name: undefined }); }}
+                          autoComplete="name"
+                          maxLength={100}
+                          placeholder="Your name"
+                          className={inputClass(!!errors.name)}
+                        />
+                      </SupportField>
+                      <SupportField label="Email address" icon={Mail} required error={errors.email}>
+                        <input
+                          type="email"
+                          value={email}
+                          onChange={(e) => { setEmail(e.target.value); if (errors.email) setErrors({ ...errors, email: undefined }); }}
+                          autoComplete="email"
+                          maxLength={160}
+                          placeholder="you@example.com"
+                          className={inputClass(!!errors.email)}
+                        />
+                      </SupportField>
+                    </div>
+
+                    <SupportField label="What is it about?" icon={HelpCircle}>
+                      <div className="flex flex-wrap gap-2">
+                        {SUPPORT_TOPICS.map((t) => (
+                          <button
+                            key={t}
+                            type="button"
+                            onClick={() => setSubject(t)}
+                            className={`px-3.5 py-1.5 rounded-xl text-sm font-medium border transition-all ${
+                              subject === t ? "bg-primary text-primary-foreground border-primary shadow-sm" : "bg-background text-foreground border-border hover:border-primary/40"
+                            }`}
+                          >
+                            {t}
+                          </button>
+                        ))}
+                      </div>
+                    </SupportField>
+
+                    <SupportField label="Your message" icon={MessageSquare} required error={errors.message} counter={`${message.length} / 1000`}>
+                      <textarea
+                        value={message}
+                        onChange={(e) => { setMessage(e.target.value.slice(0, 1000)); if (errors.message) setErrors({ ...errors, message: undefined }); }}
+                        rows={6}
+                        placeholder="Tell us what happened. For app issues, include your phone model and app version."
+                        className={`${inputClass(!!errors.message)} resize-y leading-relaxed`}
+                      />
+                    </SupportField>
+
+                    {submitError && (
+                      <div className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive animate-scale-in">
+                        <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                        <span>{submitError}</span>
+                      </div>
                     )}
-                  </div>
 
-                  {/* Email input */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="user-email" className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-muted-foreground" />
-                      Your Email Address <span className="text-destructive">*</span>
-                    </label>
-                    <input
-                      id="user-email"
-                      name="email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
-                      }}
-                      placeholder="Your Email Address"
-                      className={`w-full bg-muted/50 text-foreground placeholder:text-muted-foreground px-4 py-3 rounded-xl text-sm border transition-all focus:outline-none focus:ring-2 ${
-                        errors.email
-                          ? "border-destructive focus:ring-destructive/30"
-                          : "border-border focus:ring-primary/30"
-                      }`}
-                    />
-                    {errors.email && (
-                      <p className="text-[11px] text-destructive flex items-center gap-1 mt-1">
-                        <AlertCircle className="w-3 h-3" /> {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Category / Subject */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="issue-category" className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                      <HelpCircle className="w-3.5 h-3.5 text-muted-foreground" />
-                      Issue Category
-                    </label>
-                    <select
-                      id="issue-category"
-                      name="category"
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      className="w-full bg-muted/50 text-foreground px-4 py-3 rounded-xl text-sm border border-border focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all cursor-pointer"
-                    >
-                      <option value="General Inquiry">General Inquiry</option>
-                      <option value="App Issue / Bug Report">App Issue / Bug Report</option>
-                      <option value="Account & Login Problem">Account & Login Problem</option>
-                      <option value="Psychologist Appointment Help">Psychologist Appointment Help</option>
-                      <option value="Mood Tracker / Assessments Question">Mood Tracker / Assessments Question</option>
-                      <option value="Feature Request / Suggestion">Feature Request / Suggestion</option>
-                    </select>
-                  </div>
-
-                  {/* Message textarea */}
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <label htmlFor="user-message" className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                        <MessageSquare className="w-3.5 h-3.5 text-muted-foreground" />
-                        Describe Your Issue or Problem <span className="text-destructive">*</span>
-                      </label>
-                      <span className="text-[10px] text-muted-foreground">
-                        {message.length} / 1000 characters
-                      </span>
-                    </div>
-                    <textarea
-                      id="user-message"
-                      name="message"
-                      required
-                      maxLength={1000}
-                      rows={5}
-                      value={message}
-                      onChange={(e) => {
-                        setMessage(e.target.value);
-                        if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
-                      }}
-                      placeholder="Please describe what problem you are facing in detail..."
-                      className={`w-full bg-muted/50 text-foreground placeholder:text-muted-foreground p-4 rounded-xl text-sm border transition-all focus:outline-none focus:ring-2 resize-y ${
-                        errors.message
-                          ? "border-destructive focus:ring-destructive/30"
-                          : "border-border focus:ring-primary/30"
-                      }`}
-                    />
-                    {errors.message && (
-                      <p className="text-[11px] text-destructive flex items-center gap-1 mt-1">
-                        <AlertCircle className="w-3 h-3" /> {errors.message}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-primary text-primary-foreground py-3.5 px-6 rounded-xl font-bold text-sm hover:opacity-90 hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed shadow-sm"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending message to support...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" />
-                        <span>Send Message to Support</span>
-                      </>
-                    )}
-                  </button>
-
-                  <p className="text-[11px] text-center text-muted-foreground">
-                    Your message will be delivered directly to <strong className="text-foreground">{supportEmail}</strong>.
-                  </p>
-                </form>
-              ) : (
-                /* Success Confirmation State */
-                <div className="py-8 text-center space-y-5 animate-fade-up">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-600 mx-auto flex items-center justify-center shadow-inner">
-                    <CheckCircle2 className="w-10 h-10" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <h2 className="text-2xl font-bold text-foreground">Message Sent Successfully!</h2>
-                    <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-                      Thank you <strong className="text-foreground">{name}</strong>. Your support message has been sent to{" "}
-                      <span className="font-semibold text-primary">{supportEmail}</span> under ticket reference{" "}
-                      <span className="font-mono font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">{ticketId}</span>.
-                    </p>
-                  </div>
-
-                  <div className="bg-muted/40 p-4 rounded-2xl border border-border max-w-md mx-auto text-left text-xs space-y-1.5">
-                    <div className="text-muted-foreground">
-                      <strong>To:</strong> {supportEmail}
-                    </div>
-                    <div className="text-muted-foreground">
-                      <strong>From:</strong> {email}
-                    </div>
-                    <div className="text-muted-foreground">
-                      <strong>Subject:</strong> [{ticketId}] {subject}
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
                     <button
-                      onClick={handleResetForm}
-                      className="bg-primary text-primary-foreground text-xs font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-all shadow-sm active:scale-95"
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground py-3.5 rounded-xl font-semibold hover:opacity-90 transition-all active:scale-[0.99] shadow-sm disabled:opacity-60 shimmer-effect"
                     >
-                      Send Another Message
+                      {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                      {isSubmitting ? "Sending..." : "Send message"}
                     </button>
-                  </div>
-                </div>
-              )}
-            </div>
+                  </form>
+                )}
+              </div>
+            </Reveal>
 
-            {/* Sidebar Column (5 cols) */}
-            <div className="lg:col-span-5 space-y-6">
-              {/* Direct Email Card */}
-              <div className="bg-card rounded-3xl p-6 sm:p-7 border border-border shadow-[var(--card-shadow)] space-y-4">
-                <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
-                  <Mail className="w-6 h-6" />
+            <div className="lg:col-span-2 space-y-6">
+              <Reveal variant="right" delay={100}>
+                <div className="bg-card rounded-3xl border border-border/70 shadow-[var(--card-shadow)] p-6">
+                  <h3 className="font-bold text-foreground flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-emerald-600" /> Private & secure</h3>
+                  <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+                    {[
+                      "Only the Hello-02 support team reads your message.",
+                      "We never share your details with third parties.",
+                      "Never send passwords or payment card details.",
+                    ].map((t) => (
+                      <li key={t} className="flex items-start gap-2.5"><Check className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />{t}</li>
+                    ))}
+                  </ul>
                 </div>
-
-                <div>
-                  <h3 className="text-lg font-bold text-foreground">Direct Support Email</h3>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    You can also copy our support email to write to us from any mail app:
-                  </p>
-                </div>
-
-                <div className="bg-muted/60 p-3.5 rounded-2xl border border-border flex items-center justify-between gap-2">
-                  <span className="font-mono text-sm font-semibold text-primary truncate">
-                    {supportEmail}
-                  </span>
-                  <button
-                    onClick={handleCopyEmail}
-                    className="p-2 rounded-xl bg-card hover:bg-muted border border-border text-foreground transition-colors shrink-0 flex items-center gap-1 text-xs"
-                    title="Copy Email"
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check className="w-4 h-4 text-emerald-600" />
-                        <span className="text-emerald-600 font-semibold">Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4" />
-                        <span>Copy</span>
-                      </>
-                    )}
+              </Reveal>
+              <Reveal variant="right" delay={200}>
+                <div className="relative rounded-3xl p-6 text-primary-foreground overflow-hidden shadow-[var(--card-shadow-hover)]" style={{ background: "var(--hero-gradient)" }}>
+                  <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl animate-blob pointer-events-none" />
+                  <Smartphone className="w-7 h-7 relative" />
+                  <h3 className="relative font-bold text-lg mt-3">Faster help in the app</h3>
+                  <p className="relative text-sm text-primary-foreground/80 mt-1 leading-relaxed">Logged-in users can chat with our support team directly from the Hello-02 app.</p>
+                  <button onClick={openDownload} className="relative mt-5 inline-flex items-center gap-2 bg-primary-foreground text-primary px-4 py-2.5 rounded-xl text-sm font-semibold hover:opacity-95 active:scale-95 transition-all">
+                    <Download className="w-4 h-4" /> Get the app
                   </button>
                 </div>
-
-                <div className="text-xs text-muted-foreground">
-                  Click the copy button above to easily copy <strong className="text-foreground">{supportEmail}</strong>.
-                </div>
-              </div>
-
-              {/* Response Time & Operating Hours */}
-              <div className="bg-card rounded-3xl p-6 sm:p-7 border border-border shadow-[var(--card-shadow)] space-y-4">
-                <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-primary" />
-                  <span>Support Hours & Response Time</span>
-                </h3>
-
-                <div className="space-y-2.5 text-xs text-muted-foreground">
-                  <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="font-medium text-foreground">Typical Response:</span>
-                    <span className="font-semibold text-emerald-600">Within 12–24 hours</span>
-                  </div>
-                  <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="font-medium text-foreground">Support Days:</span>
-                    <span>Saturday – Thursday</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-medium text-foreground">Working Hours:</span>
-                    <span>9:00 AM – 10:00 PM BST</span>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex items-center gap-2 text-xs text-emerald-600 font-medium">
-                  <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>100% Confidential & Secure Communication</span>
-                </div>
-              </div>
+              </Reveal>
             </div>
           </div>
+        </section>
 
-          {/* Quick FAQ Section */}
-          <div className="mt-16 bg-card rounded-3xl p-6 sm:p-10 border border-border shadow-[var(--card-shadow)] space-y-6">
-            <div className="text-center max-w-xl mx-auto space-y-2">
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground">Frequently Asked Questions</h2>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                Quick answers to common questions about the Hello-02 mobile app.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 space-y-1.5">
-                <h3 className="text-sm font-bold text-foreground">How do I download the Hello-02 app?</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  You can download Hello-02 directly from Google Play Store by searching "Hello-02" or using the download buttons on our homepage.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 space-y-1.5">
-                <h3 className="text-sm font-bold text-foreground">Is my mood tracking data private?</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Yes, 100%. All clinical assessment results, mood entries, and notes are encrypted and never shared with third parties.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 space-y-1.5">
-                <h3 className="text-sm font-bold text-foreground">How do I book a session with a psychologist?</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Open the Hello-02 mobile app, navigate to the "Specialists" tab, select a verified clinical psychologist, and choose an available appointment slot.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 space-y-1.5">
-                <h3 className="text-sm font-bold text-foreground">I found a bug in the app, how to report it?</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Please fill out the form above with your device details and issue description, or email us directly at <strong className="text-foreground">support@hello02.app</strong>.
-                </p>
-              </div>
-            </div>
+        {/* FAQ */}
+        <section className="pb-24">
+          <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+            <Reveal className="text-center mb-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">FAQ</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2 tracking-tight">Quick answers</h2>
+            </Reveal>
+            <Accordion type="single" collapsible className="space-y-3">
+              {supportFaqs.map((f, i) => (
+                <Reveal key={f.q} delay={i * 70}>
+                  <AccordionItem value={`q${i}`} className="bg-card border border-border/70 rounded-2xl px-5 data-[state=open]:shadow-[var(--card-shadow)] data-[state=open]:border-primary/30 transition-colors">
+                    <AccordionTrigger className="text-left font-semibold hover:no-underline">{f.q}</AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
+                  </AccordionItem>
+                </Reveal>
+              ))}
+            </Accordion>
           </div>
-        </div>
+        </section>
       </main>
 
       <Footer />

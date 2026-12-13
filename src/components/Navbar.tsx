@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, Sparkles, Download } from "lucide-react";
+import { useDownloadApp } from "@/components/DownloadAppDialog";
 
 const Navbar = () => {
   const location = useLocation();
@@ -16,14 +17,15 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const { openDownload } = useDownloadApp();
+
   const scrollToDownload = () => {
-    if (location.pathname !== "/") {
-      window.location.href = "/#download";
-    } else {
-      document.getElementById("download")?.scrollIntoView({ behavior: "smooth" });
-    }
     setMobileMenuOpen(false);
+    openDownload();
   };
+
+  // Close the mobile menu when the route changes
+  useEffect(() => setMobileMenuOpen(false), [location.pathname]);
 
   return (
     <nav
@@ -103,8 +105,9 @@ const Navbar = () => {
 
           <button
             onClick={scrollToDownload}
-            className="bg-primary text-primary-foreground px-5 py-2 rounded-full text-sm font-semibold hover:opacity-90 hover:shadow-md transition-all active:scale-95 shimmer-effect shadow-sm"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2 rounded-full text-sm font-semibold hover:opacity-90 hover:shadow-md transition-all active:scale-95 shimmer-effect shadow-sm"
           >
+            <Download className="w-4 h-4" />
             Download App
           </button>
         </div>

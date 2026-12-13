@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft, ArrowRight, Check, CheckCircle2, Loader2, AlertCircle, User, GraduationCap,
-  ShieldCheck, PenLine, Send, Lock, Phone,
+  ShieldCheck, PenLine, Send, Lock, Mail, CalendarCheck, MessageSquareText,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  ApplicationPayload, ELIGIBILITY, HEARD_FROM, YEARS_OF_STUDY, SubmitError,
+  ApplicationPayload, ELIGIBILITY, HEARD_FROM, STUDY_YEARS, STUDY_SEMESTERS, SubmitError,
   countWords, normalizePhone, submitMindGenApplication, formatDeadline,
 } from "@/lib/mindgen";
 
@@ -60,7 +60,7 @@ function validateStep(step: number, d: ApplicationPayload): Errors {
   if (step === 1) {
     if (d.university.trim().length < 2) e.university = "Please enter your university.";
     if (d.department.trim().length < 2) e.department = "Please enter your department.";
-    if (!d.yearOfStudy) e.yearOfStudy = "Please choose your year of study.";
+    if (!d.yearOfStudy) e.yearOfStudy = "Please choose your current year or semester.";
   }
   if (step === 2) {
     if (!Object.values(d.eligibility).every(Boolean)) e.eligibility = "All five statements need to be true for you to apply.";
@@ -183,8 +183,23 @@ const ApplicationForm = ({ cohort, deadline }: { cohort: string; deadline?: stri
           Shortlisted applicants will be contacted for a short interview between 20 and 26 January.
         </p>
         <p className="text-sm text-muted-foreground mt-3">A confirmation has been sent to <span className="font-medium text-foreground">{data.email}</span>.</p>
-        <div className="mt-8 max-w-lg mx-auto text-left bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed">
-          If you're going through a hard time yourself, support is available on the Hello-02 app. In an emergency, call <a href="tel:999" className="font-bold underline">999</a>.
+        <div className="mt-10 max-w-lg mx-auto text-left">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">What happens next</p>
+          <ol className="space-y-4">
+            {[
+              { icon: Mail, title: "Check your inbox", text: "We've emailed you a confirmation." },
+              { icon: MessageSquareText, title: "Shortlisting", text: "Our team reviews every application after the deadline." },
+              { icon: CalendarCheck, title: "Short interview", text: "Shortlisted applicants are contacted between 20 and 26 January." },
+            ].map((s, i) => (
+              <li key={s.title} className="flex items-start gap-3 animate-fade-up" style={{ animationDelay: `${200 + i * 120}ms`, opacity: 0 }}>
+                <span className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0"><s.icon className="w-4 h-4" /></span>
+                <span>
+                  <span className="block text-sm font-semibold text-foreground">{s.title}</span>
+                  <span className="block text-sm text-muted-foreground">{s.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     );
@@ -250,9 +265,9 @@ const ApplicationForm = ({ cohort, deadline }: { cohort: string; deadline?: stri
             <Field label="Department" required error={errors.department} className="sm:col-span-2">
               <Input value={data.department} onChange={e => set("department", e.target.value)} maxLength={120} placeholder="e.g. Psychology" />
             </Field>
-            <Field label="Current year of study" required error={errors.yearOfStudy} className="sm:col-span-2"
-              hint="Final-year students can apply if they will still be studying until July 2027.">
-              <PillGroup options={YEARS_OF_STUDY.map(y => ({ value: y, label: `${y} year` }))} value={data.yearOfStudy} onChange={v => set("yearOfStudy", v)} />
+            <Field label="Current year or semester" required error={errors.yearOfStudy} className="sm:col-span-2"
+              hint="Pick the system your university uses. Final-year students can apply if they will still be studying until July 2027.">
+              <StudyLevelPicker value={data.yearOfStudy} onChange={v => set("yearOfStudy", v)} />
             </Field>
           </div>
         )}
@@ -363,11 +378,6 @@ const ApplicationForm = ({ cohort, deadline }: { cohort: string; deadline?: stri
           )}
         </div>
       </form>
-
-      <div className="px-6 md:px-10 py-4 bg-secondary/40 border-t border-border/70 text-xs text-muted-foreground flex items-center gap-2">
-        <Phone className="w-3.5 h-3.5 shrink-0" />
-        Going through a hard time yourself? Support is available on the Hello-02 app. In an emergency, call <a href="tel:999" className="font-semibold text-foreground underline">999</a>.
-      </div>
     </div>
   );
 };
@@ -391,6 +401,33 @@ const ErrorText = ({ children }: { children: React.ReactNode }) => (
     <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {children}
   </p>
 );
+
+const StudyLevelPicker = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => {
+  const [mode, setMode] = useState<"year" | "semester">(value.includes("semester") ? "semester" : "year");
+  useEffect(() => { if (value) setMode(value.includes("semester") ? "semester" : "year"); }, [value]);
+  const options = (mode === "year" ? STUDY_YEARS : STUDY_SEMESTERS).map(v => ({ value: v, label: v }));
+  return (
+    <div className="space-y-3">
+      <div className="inline-flex p-1 rounded-xl bg-muted border border-border" role="tablist">
+        {(["year", "semester"] as const).map(m => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={mode === m}
+            onClick={() => { setMode(m); if (value && !value.includes(m)) onChange(""); }}
+            className={`px-4 py-1.5 rounded-lg text-sm font-semibold transition-all ${mode === m ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            {m === "year" ? "Year system" : "Semester system"}
+          </button>
+        ))}
+      </div>
+      <div key={mode} className="animate-scale-in">
+        <PillGroup options={options} value={value} onChange={onChange} />
+      </div>
+    </div>
+  );
+};
 
 const PillGroup = ({ options, value, onChange }: { options: { value: string; label: string }[]; value: string; onChange: (v: string) => void }) => (
   <div className="flex flex-wrap gap-2" role="radiogroup">

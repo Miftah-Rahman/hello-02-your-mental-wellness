@@ -212,3 +212,81 @@
     left: 150%;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal (see components/Reveal.tsx)                           */
+/* ------------------------------------------------------------------ */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transition-property: opacity, transform, filter;
+    transition-duration: 800ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-up { transform: translateY(28px); }
+  .reveal-down { transform: translateY(-20px); }
+  .reveal-left { transform: translateX(-32px); }
+  .reveal-right { transform: translateX(32px); }
+  .reveal-zoom { transform: scale(0.94); }
+  .reveal-blur { filter: blur(8px); transform: translateY(16px); }
+  .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradientX 6s ease infinite;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+}
+
+@keyframes gradientX {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .animate-float, .animate-float-delayed, .animate-float-slow, .animate-float-reverse,
+  .animate-blob, .animate-blob-delayed, .animate-blob-delayed-2, .animate-gradient-x, .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* Entrance animation for content above the fold: pure CSS, runs on first paint (no JS needed) */
+@layer utilities {
+  .enter { animation-duration: 900ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: both; }
+  .enter-up { animation-name: enterUp; }
+  .enter-down { animation-name: enterDown; }
+  .enter-left { animation-name: enterLeft; }
+  .enter-right { animation-name: enterRight; }
+  .enter-zoom { animation-name: enterZoom; }
+  .enter-blur { animation-name: enterBlur; }
+}
+@keyframes enterUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes enterDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+@keyframes enterLeft { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+@keyframes enterRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes enterZoom { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes enterBlur { from { opacity: 0; filter: blur(8px); transform: translateY(16px); } to { opacity: 1; filter: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .enter { animation: none !important; } }
